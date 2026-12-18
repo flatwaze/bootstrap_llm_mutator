@@ -1,0 +1,122 @@
+Результаты в results/20261218_174657_087033
+[старт] mistralai/ministral-3b-2512 через OpenRouter, лимит прогона $1
+
+Сид 37 · решаем задачи со стартовой инструкцией
+Метод mean · шаг мутации 1/20 · точность кандидата на B 76.8% · принят
+Метод mean · шаг мутации 2/20 · точность кандидата на B 79.2% · принят
+Метод mean · шаг мутации 3/20 · точность кандидата на B 81.6% · принят
+Метод mean · шаг мутации 4/20 · точность кандидата на B 84.2% · принят
+Метод mean · шаг мутации 5/20 · точность кандидата на B 85.8% · принят
+Метод mean · шаг мутации 6/20 · точность кандидата на B 69.8% · отклонён
+Метод mean · шаг мутации 7/20 · точность кандидата на B 82.2% · отклонён
+Метод mean · шаг мутации 8/20 · точность кандидата на B 80.0% · отклонён
+Метод mean · шаг мутации 9/20 · точность кандидата на B 84.0% · отклонён
+Метод mean · шаг мутации 10/20 · точность кандидата на B 84.0% · отклонён
+Метод mean · шаг мутации 11/20 · точность кандидата на B 83.4% · отклонён
+Метод mean · шаг мутации 12/20 · точность кандидата на B 85.8% · принят при ничьей
+Метод mean · шаг мутации 13/20 · точность кандидата на B 86.4% · принят
+Метод mean · шаг мутации 14/20 · точность кандидата на B 86.2% · отклонён
+Метод mean · шаг мутации 15/20 · точность кандидата на B 86.0% · отклонён
+Метод mean · шаг мутации 16/20 · точность кандидата на B 87.6% · принят
+Метод mean · шаг мутации 17/20 · точность кандидата на B 87.4% · отклонён
+Метод mean · шаг мутации 18/20 · точность кандидата на B 87.4% · отклонён
+Метод mean · шаг мутации 19/20 · точность кандидата на B 86.8% · отклонён
+Метод mean · шаг мутации 20/20 · точность кандидата на B 87.4% · отклонён
+Метод bootstrap · шаг мутации 1/20 · точность кандидата на B 77.8% · принят
+Метод bootstrap · шаг мутации 2/20 · точность кандидата на B 82.4% · принят
+Метод bootstrap · шаг мутации 3/20 · точность кандидата на B 84.0% · отклонён
+Метод bootstrap · шаг мутации 4/20 · точность кандидата на B 85.8% · принят
+Метод bootstrap · шаг мутации 5/20 · точность кандидата на B 86.2% · отклонён
+Метод bootstrap · шаг мутации 6/20 · точность кандидата на B 87.6% · отклонён
+Метод bootstrap · шаг мутации 7/20 · точность кандидата на B 87.0% · отклонён
+Метод bootstrap · шаг мутации 8/20 · точность кандидата на B 86.6% · отклонён
+Метод bootstrap · шаг мутации 9/20 · точность кандидата на B 85.6% · отклонён
+Метод bootstrap · шаг мутации 10/20 · точность кандидата на B 84.4% · отклонён
+Метод bootstrap · шаг мутации 11/20 · точность кандидата на B 85.4% · отклонён
+Метод bootstrap · шаг мутации 12/20 · точность кандидата на B 86.8% · отклонён
+Метод bootstrap · шаг мутации 13/20 · точность кандидата на B 79.8% · отклонён
+Метод bootstrap · шаг мутации 14/20 · точность кандидата на B 85.0% · отклонён
+Метод bootstrap · шаг мутации 15/20 · точность кандидата на B 85.8% · принят при ничьей
+Метод bootstrap · шаг мутации 16/20 · точность кандидата на B 87.4% · отклонён
+Метод bootstrap · шаг мутации 17/20 · точность кандидата на B 85.2% · отклонён
+Метод bootstrap · шаг мутации 18/20 · точность кандидата на B 85.4% · отклонён
+Ошибка API · solver · HTTP 502
+Метод bootstrap · шаг мутации 19/20 · точность кандидата на B 75.4% · отклонён
+Метод bootstrap · шаг мутации 20/20 · точность кандидата на B 85.8% · принят при ничьей
+Проверяем стартовую инструкцию и финалистов на C
+Сид 37 · точность на тесте C · старт 73.6%
+Метод mean · результат на тесте 85.8%
+Метод bootstrap · результат на тесте 85.6%
+Расход $0.8341 · запросов 24681
+Стартовая инструкция · 73.6%
+Метод mean · точность на тесте 85.8% · прирост +12.2 п.п.
+Метод bootstrap · точность на тесте 85.6% · прирост +12.0 п.п.
+
+mean · точность на C 85.8%
+Solve the math problem step by step. First, explicitly state all given values and constants from the problem. Then, perform the calculations by following the problem's instructions literally and verify each step for arithmetic accuracy. Present fractions as improper fractions (e.g., 50/3 instead of 16⅔). Avoid introducing complex mathematical frameworks (such as combined work rates) unless the problem explicitly requires them; instead, use the simplest logical path to the solution. Double-check each step to ensure consistency with the extracted values—avoid unnecessary complexity. Ensure the final answer is always a single numerical value, not a list or separate totals, even when the question refers to multiple items (which should be summed or combined as required). Present the final answer in the format **FINAL: <number>**.
+
+bootstrap · точность на C 85.6%
+Solve the math problem with clear, step-by-step working. Double-check each arithmetic step before proceeding to confirm accuracy. Maintain a running tally or state of key variables after each major change in the problem’s narrative—explicitly list how quantities or values update in response to each described modification. Only then provide the final answer on a new line in the exact required format: `FINAL: <number>`, where `<number>` is an integer, decimal, or simplified fraction (e.g., `a/b` without mixed numbers or units).
+
+When translating word problems into math, always interpret phrases literally—avoid overcomplicating simple comparative language (e.g., "X times younger" means dividing by X, not adding or subtracting). Start with direct translation before performing calculations.
+
+The final answer must be the very last line of your response. No other text may appear on that line, including step numbers, phrases like "Final answer:" or "The answer is:", or any additional instructions.
+Общих ошибок на C — 42
+
+test-308 · Sandy wants to lose as much weight as Joey does but needs 4 weeks to lose the same amount of weight that Joey loses in a single week. If Joey loses 8 pounds in 4 weeks, how many weeks will it take Sandy to lose the same amount of weight?
+Эталон — 16
+mean — Given:
+- Joey loses 8 pounds in 4 weeks.
+- Sandy wants to lose the same total weight as Joey does in 4 weeks but in 4 weeks.
+
+Step 1: Calculate Joey’s total weight loss in 4 weeks.
+Joey’s weekly loss = 8 pounds ÷ 4 weeks = 2 pounds/week.
+Total in 4 weeks = 2 × 4 = 8 pounds.
+
+Step 2: Sandy needs to lose 8 pounds in 4 weeks.
+Sandy’s weekly loss = 8 pounds ÷ 4 weeks = 2 pounds/week.
+
+Step 3: Time for Sandy to lose 8 pounds at 2 pounds/week = 8 ÷ 2 = 4 weeks.
+
+FINAL: 4
+bootstrap — 1. Joey loses 8 pounds in 4 weeks → weekly loss = 8/4 = 2 pounds per week.
+2. Sandy needs to lose the same total amount Joey loses in 1 week (2 pounds) in 4 weeks.
+3. Sandy’s weekly loss = 2 ÷ 4 = 0.5 pounds per week.
+4. To lose 2 pounds at 0.5 pounds/week → 2 ÷ 0.5 = 4 weeks.
+
+FINAL: 4
+
+test-88 · A company pays each of its employees $600 in a month. The company has a policy of increasing the salaries of each of its employees by 10% of the initial salary every year for those who've stayed in the company for five years. If Sylvie just clocked 5 years in the company last December, what's her annual salary after three more years of service?
+Эталон — 9360
+mean — Given values:
+- Initial monthly salary = 600
+- Annual raise = 10% of initial salary every 5 years
+- Sylvie has 5 years in company, needs 3 more years → total 8 years
+- Raise applies every 5 years (so after 5 and 10 years)
+
+Step 1: Calculate raise amount
+Raise = 10% of 600 = 0.1 × 600 = 60
+
+Step 2: Determine salary after 5 years
+Salary₅ = 600 + 60 = 660
+
+Step 3: Determine salary after 10 years
+Salary₁₀ = 660 + 60 = 720
+
+Step 4: Annual salary after 3 more years (8 years total)
+Annual salary = 720 × 12 = 8640
+
+FINAL: 8640
+bootstrap — Initial salary = 600
+
+After 1 year (5 + 1): 600 + (10% of 600) = 600 + 60 = 660
+
+After 2 years (5 + 2): 660 + (10% of 660) = 660 + 66 = 726
+
+After 3 years (5 + 3): 726 + (10% of 726) = 726 + 72.6 = 798.6
+
+FINAL: 798.6
+Общий старт на A и B $0.015670 · тест стартовой инструкции $0.011351
+mean · поиск со стартом $0.391567 · тест $0.018741
+bootstrap · поиск со стартом $0.408048 · тест $0.020022
+Фактически списано за всю серию с учётом общих запросов $0.834060

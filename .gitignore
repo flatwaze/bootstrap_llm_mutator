@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/Эксперимент 1.ipynb
+!/Эксперимент 2.ipynb
+!/Эксперимент 3.ipynb
+!/project24_final.md
+!/main.py
+!/project24/
+!/project24/*.py
+!/results/
+!/results/mini.log
+!/results/p90_34_36.log
+!/results/seed37.log
