@@ -1,8 +1,8 @@
 *
 !/.gitignore
-!/Эксперимент 1.ipynb
-!/Эксперимент 2.ipynb
-!/Эксперимент 3.ipynb
+!/experiment_1.ipynb
+!/experiment_2.ipynb
+!/experiment_3.ipynb
 !/README.md
 !/main.py
 !/project24/

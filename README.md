@@ -182,9 +182,9 @@ The final answer must be the very last line of your response. No other text may 
 
 | Серия | Блокнот с результатами | Журнал |
 |---|---|---|
-| I | [Эксперимент 1](Эксперимент%201.ipynb) | [Сиды 31–33](results/mini.log) |
-| II | [Эксперимент 2](Эксперимент%202.ipynb) | [Сиды 34–36](results/p90_34_36.log) |
-| III | [Эксперимент 3](Эксперимент%203.ipynb) | [Сид 37](results/seed37.log) |
+| I | [Эксперимент 1](experiment_1.ipynb) | [Сиды 31–33](results/mini.log) |
+| II | [Эксперимент 2](experiment_2.ipynb) | [Сиды 34–36](results/p90_34_36.log) |
+| III | [Эксперимент 3](experiment_3.ipynb) | [Сид 37](results/seed37.log) |
 
 Для повторного запуска установите Python 3.10+, `langgraph==1.3.0` и `ipykernel`. Команда `python main.py --download-gsm8k` загрузит задачи. Ключ OpenRouter читается из переменной окружения `OPENROUTER_API_KEY` или `openrouter`. Запуск моделей платный. В первой серии исключали прошлые тестовые задачи, а текущий [код разбиения](project24/data.py) использует весь набор.
 
