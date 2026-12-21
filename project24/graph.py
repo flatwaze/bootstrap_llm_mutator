@@ -1,40 +1,46 @@
 """Одна попытка в графе: меняем инструкцию, проверяем на B и решаем, оставить ли её."""
 
-import logging
 import random
 from statistics import mean
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
-from typing_extensions import NotRequired
-
-from .evaluation import grade, sample_examples, solve_task, solve_tasks
+from .evaluation import grade, sample_examples
 from .experiment_log import trial_record
 from .gates import compare_scores
-from .model_calls import Ask, ModelCallError, ask_critic, ask_mutator
-
-logger = logging.getLogger(__name__)
+from .model_calls import Ask, ask_critic, ask_mutator
 
 
 class SearchState(TypedDict):
 
+    # Текущий чеммпион.
+
     champion: str  # Лучшая инструкция на текущем шаге.
     champion_scores: dict[str, float]  # Баллы на B по ID задачи.
     solutions: list[dict]  # Все решения чемпиона на A с эталонными решениями.
-    feedback: NotRequired[str]  # Что критик предлагает исправить и почему.
-    candidate: NotRequired[str]  # Новая инструкция от мутатора.
-    candidate_scores: NotRequired[dict[str, float]]
-    history: list[dict]  # Решения по предыдущим попыткам.
+
+    # Фидбек критика.
+    feedback: str
+
+    # Кандидат.
+    candidate: str  # Новая инструкция от мутатора.
+    candidate_scores: dict[str, float]
+
+    # Решения, принятые по предыдущи попыткам.
+    history: list[dict]
 
 
-def champion_status(history):
-    # При ничьей промпт поменялся, но улучшения мы не наблюдали.
+'''def champion_status(history):
+    # При ничьей промпт меняется (для динамики эксперимента), улучшения мы не наблюдали.
+
     for trial in reversed(history):
         if trial["accepted"]:
             if trial["neutral_move"]:
                 return "Accuracy stayed the same after the last edit."
+
             return "The last edit improved accuracy."
-    return "This is the initial prompt."
+
+    return "This is the initial prompt."''' 
 
 
 class SearchGraph:
@@ -89,6 +95,7 @@ class SearchGraph:
     def critic(self, state: SearchState) -> dict:
         # После отказа не тратим запросы на повторное решение A.
         solutions = state["solutions"]
+
         if state["history"] and state["history"][-1]["accepted"]:
             solutions = grade(self.ask, state["champion"], self.mutation_tasks, self.repeats)
 
@@ -96,55 +103,39 @@ class SearchGraph:
         mistakes, success = sample_examples(solutions, self.rng, self.mutator_examples)
 
         # Передаём только сводку по B. Условия и ответы из B критик не видит.
-        previous = []
+        prev = []
         for trial in state["history"]:
             if trial["accepted"] is None:
                 continue
-            previous.append({
+            prev.append({
                 "prompt": trial["candidate"],
                 "accuracy": mean(row["exact"] for row in trial["candidate_scores"]),
                 "previous_accuracy": mean(row["exact"] for row in trial["champion_scores"]),
-                "fixed": trial["fixed"], "broken": trial["broken"],
+                "fixed": trial["fixed"],
+                "broken": trial["broken"],
                 "accepted": trial["accepted"],
             })
 
-        feedback = ask_critic(self.ask, state["champion"], mistakes, success, previous,
+        feedback = ask_critic(self.ask, state["champion"], mistakes, success, prev,
                               status=champion_status(state["history"]))
+
         return {"feedback": feedback, "solutions": solutions}
 
     def mutator(self, state: SearchState) -> dict:
-        tried = [trial["candidate"] for trial in state["history"]]
-        candidate = ask_mutator(self.ask, state["champion"], state["feedback"], tried)
+        candidate = ask_mutator(self.ask, state["champion"], state["feedback"])
+
         return {"candidate": candidate}
 
     def eval(self, state: SearchState) -> dict:
-        champion_scores = state["champion_scores"].copy()
-        # Если мутатор повторил текущую инструкцию, её оценки у нас уже есть.
+        # Если инструкция не изменилась, повторно решать задачи не нужно.
         if state["candidate"] == state["champion"]:
-            return {"candidate_scores": champion_scores}
+            return {"candidate_scores": state["champion_scores"]}
 
-        candidate_scores = {}
+        # Решаем задачи из B и сохраняем оценку каждой задачи по её ID.
+        solutions = grade(self.ask, state["candidate"], self.tasks.values(), self.repeats)
+        scores = {row["id"]: row["exact"] for row in solutions}
 
-        for task, result in solve_tasks(self.ask, state["candidate"], self.tasks.values(), self.repeats):
-            task_id = task["id"]
-            version = "baseline"
-            try:
-                # После ошибки на прошлой попытке у чемпиона может быть пропуск по задаче.
-                if task_id not in champion_scores:
-                    champion_scores[task_id] = solve_task(self.ask, state["champion"], task, self.repeats)["exact"]
-
-                version = "candidate"
-                candidate_scores[task_id] = result.result()["exact"]
-            except ModelCallError as error:
-                # Из пропущенной пары не получится разность.
-
-                if self.log is None:
-                    logger.warning("Skipped task pair %s (%s): %s", task_id, version, error)
-                else:
-                    self.log({"phase": "selection", **self.run_info, "event": "skipped_pair", "task_id": task_id,
-                              "version": version, "error": str(error)})
-
-        return {"champion_scores": champion_scores, "candidate_scores": candidate_scores}
+        return {"candidate_scores": scores}
 
     def decide(self, state: SearchState) -> dict:
         decision = compare_scores(
@@ -152,28 +143,36 @@ class SearchGraph:
             state["candidate_scores"],
             rule=self.rule,
             seed=self.seed,
-            draws=self.draws, alpha=self.alpha,
+            draws=self.draws,
+            alpha=self.alpha,
         )
 
-        # Ничья — равенство средних, а не нулевой квантиль бутстрэпа.
+        # При ничьей можно принять только новую инструкцию.
         tied = decision["mean_difference"] == 0
-        changed = state["candidate"].strip() != state["champion"].strip()
+        changed = state["candidate"] != state["champion"]
         decision["neutral_move"] = self.accept_ties and tied and changed
+
         if not changed:
             decision["accepted"] = False
-        if decision["neutral_move"]:
+        elif decision["neutral_move"]:
             decision["accepted"] = True
 
+        # В историю попадают и принятые, и отклонённые правки.
         trial = trial_record(state, decision)
+        update = {"history": state["history"] + [trial]}
 
         if self.log is not None:
-            self.log({"phase": "search", **self.run_info, "event": "trial", "trial": trial})
+            self.log({
+                "phase": "search",
+                **self.run_info,
+                "event": "trial",
+                "trial": trial,
+            })
 
-        update = {"history": [*state["history"], trial]}
-
-        # Обновление чемпиона.
+        # Вместе с чемпионом обновляем его оценки на B.
         if decision["accepted"]:
-            update.update(champion=state["candidate"], champion_scores=state["candidate_scores"])
+            update["champion"] = state["candidate"]
+            update["champion_scores"] = state["candidate_scores"]
 
         return update
 

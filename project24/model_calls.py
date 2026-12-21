@@ -37,6 +37,7 @@ ROLE_INSTRUCTIONS = {
     ),
 }
 
+# Для мутатора выбрали температуру 1.0, чтобы он чаще предлагал разные формулировки.
 ROLE_TEMPERATURE = {"critic": 0.3, "mutator": 1.0, "solver": 0.0}
 MAX_TOKENS = {"critic": 4096, "mutator": 512, "solver": 512}
 
@@ -44,8 +45,12 @@ MAX_TOKENS = {"critic": 4096, "mutator": 512, "solver": 512}
 def ask_critic(ask: Ask, prompt: str, mistakes: list, success=None, previous_attempts=(), status="Initial prompt") -> str:
     # Критик видит решения на A и сводку прошлых попыток на B.
     request = {"prompt": prompt, "prompt_history": status, "mistakes": mistakes}
+    
+    # success --- пример правильно решенной задачи.
     if success:
         request["successful_example"] = success
+
+    # История мутаций с значениями метрик.
     if previous_attempts:
         request["previous_attempts"] = previous_attempts
 
@@ -60,22 +65,18 @@ def ask_critic(ask: Ask, prompt: str, mistakes: list, success=None, previous_att
             break
 
     feedback, _ = ask("critic", request)
+    
     return feedback.strip()
 
 
-def ask_mutator(ask: Ask, prompt: str, feedback: str, tried=()) -> str:
-    request = {"prompt": prompt, "feedback": feedback}
+def ask_mutator(ask: Ask, prompt: str, feedback: str) -> str:
+    request = {
+        "prompt": prompt,
+        "feedback": feedback,
+    }
 
-    # Мутатор возвращает весь промпт, поэтому может убрать или заменить старое правило.
-    for _ in range(2):
-        text, _ = ask("mutator", request)
-        candidate = text.strip()
-        if candidate and candidate != prompt and candidate not in tried:
-            return candidate
-        request["retry"] = "That version was already tried. Express the edit differently."
-
-    # Если модель дважды повторилась, не выдаём повтор за новую мутацию.
-    return prompt
+    candidate, _ = ask("mutator", request)
+    return candidate
 
 
 def ask_solver(ask: Ask, prompt: str, task_id: str, question: str, repeat=0) -> Reply:

@@ -76,6 +76,7 @@ def run(args, seeds=SEEDS, *, client=None):
             "settings": {
                 "seeds": seeds,
                 "solver_temperature": temperature,
+                "max_tokens": client.max_tokens,
                 "attempts": args.attempts,
                 "bootstrap_draws": args.bootstrap_draws,
                 "alpha": args.alpha,
